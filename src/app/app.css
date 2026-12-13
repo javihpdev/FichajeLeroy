@@ -1,0 +1,384 @@
+:host {
+  display: block;
+  min-height: 100dvh;
+  color: #173c2a;
+}
+
+.app-shell {
+  width: min(100% - 2rem, 32rem);
+  margin: 0 auto;
+  padding: max(1.25rem, env(safe-area-inset-top)) 0
+    max(1.5rem, env(safe-area-inset-bottom));
+}
+
+.app-header,
+.brand,
+.hours-total,
+.history-heading,
+.date-entry,
+.date-copy {
+  display: flex;
+  align-items: center;
+}
+
+.app-header,
+.history-heading {
+  justify-content: space-between;
+}
+
+.app-header {
+  margin-bottom: 1.5rem;
+}
+
+.brand {
+  gap: 0.75rem;
+}
+
+.brand-logo {
+  display: block;
+  width: 4.1rem;
+  height: 3rem;
+  flex: 0 0 auto;
+  padding: 0.2rem;
+  border-radius: 0.65rem;
+  background: #fff;
+  object-fit: contain;
+}
+
+.brand-kicker,
+.card-kicker,
+.section-kicker {
+  margin: 0 0 0.2rem;
+  color: #718578;
+  font-size: 0.64rem;
+  font-weight: 750;
+  letter-spacing: 0.12em;
+}
+
+.brand h1 {
+  margin: 0;
+  color: #173c2a;
+  font-size: 1.1rem;
+  font-weight: 750;
+  letter-spacing: -0.035em;
+}
+
+.hours-card {
+  min-height: 15.5rem;
+  padding: 1.5rem;
+  border-radius: 1.5rem;
+  background: linear-gradient(135deg, #087c3e 0%, #006531 100%);
+  box-shadow: 0 1rem 2rem rgb(0 90 43 / 18%);
+  color: #fff;
+}
+
+.hours-card .card-kicker {
+  color: rgb(255 255 255 / 70%);
+  font-size: 0.72rem;
+}
+
+.hours-total {
+  gap: 0.65rem;
+  margin: 0.65rem 0 0;
+}
+
+.hours-total > span:first-child {
+  font-size: clamp(3.5rem, 18vw, 5rem);
+  font-weight: 750;
+  letter-spacing: -0.085em;
+  line-height: 1;
+}
+
+.hours-unit {
+  max-width: 4.5rem;
+  color: #e4f0e8;
+  font-size: 0.9rem;
+  font-weight: 550;
+  line-height: 1.2;
+}
+
+.hours-hint {
+  margin: 0.65rem 0 1.25rem;
+  color: rgb(255 255 255 / 76%);
+  font-size: 0.8rem;
+}
+
+.hour-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.add-hour-button,
+.remove-hour-button {
+  display: inline-flex;
+  min-height: 3rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  padding: 0.7rem 1rem;
+  border-radius: 0.85rem;
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.9rem;
+  transition:
+    transform 150ms ease,
+    background-color 150ms ease;
+}
+
+.add-hour-button {
+  border: 0;
+  background: #d3e51d;
+  color: #163d23;
+  font-weight: 750;
+}
+
+.remove-hour-button {
+  border: 1px solid rgb(255 255 255 / 38%);
+  background: rgb(255 255 255 / 10%);
+  color: #fff;
+  font-weight: 650;
+}
+
+.add-hour-button:active,
+.remove-hour-button:active {
+  transform: scale(0.97);
+}
+
+.add-hour-button:hover {
+  background: #e1ef58;
+}
+
+.add-hour-button:focus-visible,
+.remove-hour-button:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 3px;
+}
+
+.add-hour-button svg,
+.remove-hour-button svg {
+  width: 1.15rem;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-width: 2.5;
+}
+
+.add-hour-button:disabled,
+.remove-hour-button:disabled,
+.remove-date-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.storage-warning {
+  margin: 0 0 1rem;
+  padding: 0.8rem 1rem;
+  border: 1px solid #f1c7bd;
+  border-radius: 0.8rem;
+  background: #fff2ef;
+  color: #8c3328;
+  font-size: 0.82rem;
+}
+
+.history-card {
+  margin-top: 1.25rem;
+  padding: 1.25rem;
+  border: 1px solid #e7eee8;
+  border-radius: 1.35rem;
+  background: #fff;
+  box-shadow: 0 0.5rem 1.5rem rgb(28 69 44 / 5%);
+}
+
+.history-heading {
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.section-kicker {
+  margin-bottom: 0.35rem;
+  color: #72887a;
+}
+
+.history-heading h2 {
+  margin: 0;
+  color: #173c2a;
+  font-size: 1.05rem;
+  font-weight: 750;
+  letter-spacing: -0.03em;
+}
+
+.entry-count {
+  display: grid;
+  width: 2rem;
+  height: 2rem;
+  flex: 0 0 auto;
+  place-items: center;
+  border-radius: 0.7rem;
+  background: #edf6ef;
+  color: #087c3e;
+  font-size: 0.8rem;
+  font-weight: 750;
+}
+
+.empty-state {
+  display: grid;
+  min-height: 9.5rem;
+  justify-items: center;
+  align-content: center;
+  padding: 1rem;
+  border: 1px dashed #dce8df;
+  border-radius: 1rem;
+  text-align: center;
+}
+
+.empty-icon {
+  display: grid;
+  width: 2.6rem;
+  height: 2.6rem;
+  margin-bottom: 0.65rem;
+  place-items: center;
+  border-radius: 0.85rem;
+  background: #edf6ef;
+}
+
+.empty-icon svg,
+.date-calendar svg {
+  width: 1.25rem;
+  stroke: #16834a;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.7;
+}
+
+.empty-state p {
+  margin: 0;
+  color: #315440;
+  font-size: 0.88rem;
+  font-weight: 700;
+}
+
+.empty-state > span {
+  margin-top: 0.35rem;
+  color: #829287;
+  font-size: 0.73rem;
+  line-height: 1.4;
+}
+
+.dates-list {
+  display: grid;
+  gap: 0.6rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.date-entry {
+  min-height: 4.25rem;
+  gap: 0.75rem;
+  padding: 0.7rem;
+  border: 1px solid #edf1ed;
+  border-radius: 0.9rem;
+  background: #fbfcfb;
+}
+
+.date-calendar {
+  display: grid;
+  width: 2.5rem;
+  height: 2.5rem;
+  flex: 0 0 auto;
+  place-items: center;
+  border-radius: 0.75rem;
+  background: #edf6ef;
+}
+
+.date-copy {
+  min-width: 0;
+  flex: 1;
+  align-items: flex-start;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.date-copy strong {
+  color: #234431;
+  font-size: 0.88rem;
+  font-weight: 750;
+}
+
+.date-copy > span {
+  color: #829287;
+  font-size: 0.72rem;
+}
+
+.recorded-check {
+  display: grid;
+  width: 1.5rem;
+  height: 1.5rem;
+  flex: 0 0 auto;
+  place-items: center;
+  border-radius: 50%;
+  background: #e9f5ec;
+  color: #16834a;
+  font-size: 0.8rem;
+  font-weight: 800;
+}
+
+.remove-date-button {
+  display: grid;
+  width: 2.75rem;
+  height: 2.75rem;
+  flex: 0 0 auto;
+  place-items: center;
+  border: 0;
+  border-radius: 0.75rem;
+  background: #fff2ef;
+  color: #a13d32;
+  cursor: pointer;
+}
+
+.remove-date-button svg {
+  width: 1.15rem;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.8;
+}
+
+.remove-date-button:focus-visible {
+  outline: 2px solid #a13d32;
+  outline-offset: 2px;
+}
+
+.app-footer {
+  padding: 1.25rem 0 0.25rem;
+  color: #8b9b90;
+  font-size: 0.72rem;
+  text-align: center;
+}
+
+@media (min-width: 600px) {
+  .app-shell {
+    padding-top: 2rem;
+  }
+
+  .hours-card {
+    min-height: 17rem;
+    padding: 2rem;
+  }
+
+  .hours-total > span:first-child {
+    font-size: 5.25rem;
+  }
+
+  .history-card {
+    padding: 1.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .add-hour-button,
+  .remove-hour-button {
+    transition: none;
+  }
+}
+
